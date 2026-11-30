@@ -48,13 +48,43 @@
       "name": "Skybox",
       "type": "Actor",
       "transform": {
-        "rotation": [ 0, 0, 0]
+        "rotation": [ 0, 0, 0 ]
       },
       "components": [
         {
           "type": "ModelComponent",
           "model": "models/cube.obj",
-          "materials": ["materials/skybox.instance.json"]
+          "materials": [ "materials/skybox.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "Reflection",
+      "type": "Actor",
+      "active": true,
+      "transform": {
+        "position": [ -2, 0, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/sphere.obj",
+          "materials": [ "materials/reflection.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "Refraction",
+      "type": "Actor",
+      "active": true,
+      "transform": {
+        "position": [ 2, 0, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/sphere.obj",
+          "materials": [ "materials/refraction.instance.json" ]
         }
       ]
     }

@@ -85,18 +85,48 @@
   <ItemDefinitionGroup>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <FxCompile Include="color.frag.hlsl" />
-    <FxCompile Include="cubemap.frag.hlsl" />
-    <FxCompile Include="skybox.vert.hlsl" />
-    <FxCompile Include="gouraud.frag.hlsl" />
-    <FxCompile Include="gouraud.vert.hlsl" />
-    <FxCompile Include="multi.frag.hlsl" />
-    <FxCompile Include="phong-normal.frag.hlsl" />
-    <FxCompile Include="phong.frag.hlsl" />
-    <FxCompile Include="phong.vert.hlsl" />
-    <FxCompile Include="position.vert.hlsl" />
-    <FxCompile Include="unlit.frag.hlsl" />
-    <FxCompile Include="unlit.vert.hlsl" />
+    <CustomBuild Include="color.frag.hlsl">
+      <FileType>Document</FileType>
+    </CustomBuild>
+    <CustomBuild Include="cubemap.frag.hlsl">
+      <FileType>Document</FileType>
+    </CustomBuild>
+    <CustomBuild Include="reflection.vert.hlsl">
+      <FileType>Document</FileType>
+    </CustomBuild>
+    <CustomBuild Include="refraction.vert.hlsl">
+      <FileType>Document</FileType>
+    </CustomBuild>
+    <CustomBuild Include="skybox.vert.hlsl">
+      <FileType>Document</FileType>
+    </CustomBuild>
+    <CustomBuild Include="gouraud.frag.hlsl">
+      <FileType>Document</FileType>
+    </CustomBuild>
+    <CustomBuild Include="gouraud.vert.hlsl">
+      <FileType>Document</FileType>
+    </CustomBuild>
+    <CustomBuild Include="multi.frag.hlsl">
+      <FileType>Document</FileType>
+    </CustomBuild>
+    <CustomBuild Include="phong-normal.frag.hlsl">
+      <FileType>Document</FileType>
+    </CustomBuild>
+    <CustomBuild Include="phong.frag.hlsl">
+      <FileType>Document</FileType>
+    </CustomBuild>
+    <CustomBuild Include="phong.vert.hlsl">
+      <FileType>Document</FileType>
+    </CustomBuild>
+    <CustomBuild Include="position.vert.hlsl">
+      <FileType>Document</FileType>
+    </CustomBuild>
+    <CustomBuild Include="unlit.frag.hlsl">
+      <FileType>Document</FileType>
+    </CustomBuild>
+    <CustomBuild Include="unlit.vert.hlsl">
+      <FileType>Document</FileType>
+    </CustomBuild>
   </ItemGroup>
   <ItemGroup>
     <None Include="lighting.hlsli" />

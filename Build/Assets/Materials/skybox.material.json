@@ -2,5 +2,11 @@
 	"type": "material",
 	"vertex_shader": "shaders/skybox.vert",
 	"fragment_shader": "shaders/cubemap.frag",
-	"textures": [ "cube_map" ]
+	"textures": [ "cube_map" ],
+	"pipeline": {
+		"cull_mode": "front",
+		"depth_compare": "less_equal",
+		"depth_test": true,
+		"depth_write": false
+	}
 }
