@@ -10,11 +10,17 @@ int main() {
 	// INITIALIZATION
 	Engine::Instance().Initialize();
 
-	Scene scene;
+	auto& renderer = Engine::Instance().GetRenderer();
 
+	auto colorTexture = std::make_shared<Texture>();
+	colorTexture->Create(512, 512, SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM, SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER, renderer);
+
+	auto depthTexture = std::make_shared<Texture>();
+	depthTexture->Create(512, 512, SDL_GPU_TEXTUREFORMAT_D32_FLOAT, SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET, renderer);
+
+	Scene scene;
 	scene.Load("scenes/scene-skybox.json");
 
-	auto& renderer = Engine::Instance().GetRenderer();
 
 	// MAIN LOOP
 	bool quit = false;

@@ -17,6 +17,38 @@ namespace nu
 		}
 	}
 
+	bool Texture::Create(uint32_t width, uint32_t height, SDL_GPUTextureFormat format, SDL_GPUTextureUsageFlags usage, const Renderer& renderer)
+	{
+		m_gpuDevice = renderer.GetGPUDevice();
+		m_type = TextureType::Texture2D;
+		m_width = width;
+		m_height = height;
+
+		SDL_GPUTextureCreateInfo info{
+			.type = SDL_GPU_TEXTURETYPE_2D,
+			.format = format,
+			.usage = usage,
+			.width = width,
+			.height = height,
+			.layer_count_or_depth = 1,
+			.num_levels = 1,
+			.sample_count = SDL_GPU_SAMPLECOUNT_1
+		};
+
+		m_gpuTexture = SDL_CreateGPUTexture(m_gpuDevice, &info);
+
+		if (!m_gpuTexture) {
+			std::cerr << "Could not create texture.\n";
+			return false;
+		}
+
+		if (usage & SDL_GPU_TEXTUREUSAGE_SAMPLER) {
+			CreateSampler();
+		}
+
+		return true;
+	}
+
 	bool Texture::Load(const std::string& filename, const Renderer& renderer)
 	{
 		if (GetFileExtension(filename) == ".json")
@@ -62,7 +94,7 @@ namespace nu
 		return CreateSampler();
 	}
 
-	bool Texture::LoadCubeMap(const std::string& filename,	const Renderer& renderer)
+	bool Texture::LoadCubeMap(const std::string& filename, const Renderer& renderer)
 	{
 		m_gpuDevice = renderer.GetGPUDevice();
 		m_type = TextureType::Cube;
@@ -226,7 +258,7 @@ namespace nu
 			.size = totalSize
 		};
 
-		SDL_GPUTransferBuffer* transferBuffer =	SDL_CreateGPUTransferBuffer(m_gpuDevice, &transferCreateInfo);
+		SDL_GPUTransferBuffer* transferBuffer = SDL_CreateGPUTransferBuffer(m_gpuDevice, &transferCreateInfo);
 		if (transferBuffer == nullptr)
 		{
 			std::cerr << "Could not create transfer buffer: " << SDL_GetError() << std::endl;
