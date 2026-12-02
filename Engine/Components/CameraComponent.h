@@ -28,6 +28,6 @@ namespace nu
 		float m_nearPlane { 0.01f };
 		float m_farPlane { 200.0f };
 
-		float m_aspectRatio{ 16.0f / 9.0f };
+		float m_aspectRatio{ 0 };
 	};
 }

@@ -94,7 +94,7 @@
       "tag": "Camera",
       "active": false,
       "transform": {
-        "position": [ 0, 10, 20 ],
+        "position": [ -2, 2, 2.5 ],
         "rotation": [ -45, 0, 0 ],
         "scale": [ 1, 1, 1 ]
       },
@@ -103,7 +103,8 @@
           "type": "CameraComponent",
           "fov": 90,
           "near_plane": 0.001,
-          "far_plane": 5000
+          "far_plane": 5000,
+          "aspect_ratio": 1.0
         }
       ]
     },
@@ -112,13 +113,13 @@
       "type": "Actor",
       "active": true,
       "transform": {
-        "position": [ 2, 0, 0 ]
+        "position": [ 4, 0, 0 ]
       },
       "components": [
         {
           "type": "ModelComponent",
           "model": "models/cube.obj",
-          "materials": [ "materials/lava.instance.json" ]
+          "materials": [ "materials/rtt.instance.json" ]
         }
       ]
     }

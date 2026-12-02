@@ -199,6 +199,7 @@
     <None Include="..\Build\Assets\Materials\reflection.material.json" />
     <None Include="..\Build\Assets\Materials\refraction.instance.json" />
     <None Include="..\Build\Assets\Materials\refraction.material.json" />
+    <None Include="..\Build\Assets\Materials\rtt.instance.json" />
     <None Include="..\Build\Assets\Materials\skybox.instance.json" />
     <None Include="..\Build\Assets\Materials\skybox.material.json" />
     <None Include="..\Build\Assets\Materials\spot.instance.json" />

@@ -61,12 +61,34 @@ namespace nu {
         }
 
         m_swapchainTexture = nullptr;
-
         if (!SDL_WaitAndAcquireGPUSwapchainTexture(m_commandBuffer, m_window, &m_swapchainTexture, nullptr, nullptr)) {
             std::cerr << "Could not acquire swapchain texture: " << SDL_GetError() << std::endl;
             return false;
         }
 
+        if (!m_swapchainTexture) {
+			SDL_SubmitGPUCommandBuffer(m_commandBuffer);
+            return false;
+        }
+
+        return true;
+    }
+
+    bool Renderer::EndFrame() {
+        EndRenderPass();
+
+        if (!SDL_SubmitGPUCommandBuffer(m_commandBuffer)) {
+            std::cerr << "Could not submit command buffer: " << SDL_GetError() << std::endl;
+            return false;
+        }
+
+        m_commandBuffer = nullptr;
+        m_swapchainTexture = nullptr;
+
+        return true;
+    }
+
+    void Renderer::BeginRenderPass() {
         if (m_swapchainTexture != nullptr) {
             // configure the color target attachments (This handles clearing the screen)
             SDL_GPUColorTargetInfo color_target_info{};
@@ -88,22 +110,30 @@ namespace nu {
 
             m_renderPass = SDL_BeginGPURenderPass(m_commandBuffer, &color_target_info, 1, &depth_target_info);
         }
-
-        return true;
     }
 
-    bool Renderer::EndFrame() {
-        EndRenderPass();
+    void Renderer::BeginRenderPass(Texture& colorTexture, Texture& depthTexture) {
+        if (m_swapchainTexture != nullptr) {
+            // configure the color target attachments (This handles clearing the screen)
+            SDL_GPUColorTargetInfo color_target_info{};
+            color_target_info.texture = colorTexture.GetGPUTexture();
+            color_target_info.clear_color = SDL_FColor{ m_clearColor.r, m_clearColor.g, m_clearColor.b, 1.0f };
+            color_target_info.load_op = SDL_GPU_LOADOP_CLEAR;
+            color_target_info.store_op = SDL_GPU_STOREOP_STORE;
 
-        if (!SDL_SubmitGPUCommandBuffer(m_commandBuffer)) {
-            std::cerr << "Could not submit command buffer: " << SDL_GetError() << std::endl;
-            return false;
+
+            // configure the depth target (This handles the depth sorting)
+            SDL_GPUDepthStencilTargetInfo depth_target_info = {};
+            depth_target_info.texture = depthTexture.GetGPUTexture();
+            depth_target_info.clear_depth = 1.0f;
+            depth_target_info.load_op = SDL_GPU_LOADOP_CLEAR;
+            depth_target_info.store_op = SDL_GPU_STOREOP_DONT_CARE;
+            depth_target_info.stencil_load_op = SDL_GPU_LOADOP_DONT_CARE;
+            depth_target_info.stencil_store_op = SDL_GPU_STOREOP_DONT_CARE;
+
+
+            m_renderPass = SDL_BeginGPURenderPass(m_commandBuffer, &color_target_info, 1, &depth_target_info);
         }
-
-        m_commandBuffer = nullptr;
-        m_swapchainTexture = nullptr;
-
-        return true;
     }
 
     void Renderer::EndRenderPass() {

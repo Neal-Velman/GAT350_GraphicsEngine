@@ -1,6 +1,9 @@
 #include "Engine.h"
 #include "Core/File.h"
 #include "Framework/Scene.h"
+#include "Resources/ResourceManager.h"
+
+#define RTT 
 
 using namespace nu;
 
@@ -14,6 +17,8 @@ int main() {
 
 	auto colorTexture = std::make_shared<Texture>();
 	colorTexture->Create(512, 512, SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM, SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER, renderer);
+
+	Resources().AddResource("render_texture", colorTexture);
 
 	auto depthTexture = std::make_shared<Texture>();
 	depthTexture->Create(512, 512, SDL_GPU_TEXTUREFORMAT_D32_FLOAT, SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET, renderer);
@@ -51,16 +56,44 @@ int main() {
 		Engine::Instance().GetEditor().Update(scene);
 
 		// RENDER
-		renderer.BeginFrame();
+#ifndef RTT
+		if (renderer.BeginFrame()) {
 
-		scene.Draw(renderer);
+			renderer.BeginRenderPass();
 
-		renderer.EndRenderPass();
+			scene.Draw(renderer);
 
-		Engine::Instance().GetEditor().Draw(renderer);
+			renderer.EndRenderPass();
+			Engine::Instance().GetEditor().Draw(renderer);
 
 
-		renderer.EndFrame();
+			renderer.EndFrame();
+		}
+#else
+		if (renderer.BeginFrame()) {
+
+			//Render to texture
+			scene.GetActorByName("CameraA")->SetActive(false);
+			scene.GetActorByName("CameraB")->SetActive(true);
+			scene.GetActorByName("Cube")->SetActive(false);
+
+			renderer.BeginRenderPass(*colorTexture, *depthTexture);
+			scene.Draw(renderer);
+			renderer.EndRenderPass();
+
+			// Render to screen
+			scene.GetActorByName("CameraA")->SetActive(true);
+			scene.GetActorByName("CameraB")->SetActive(false);
+			scene.GetActorByName("Cube")->SetActive(true);
+
+			renderer.BeginRenderPass();
+			scene.Draw(renderer);
+			renderer.EndRenderPass();
+
+			Engine::Instance().GetEditor().Draw(renderer);
+			renderer.EndFrame();
+		}
+#endif
 	}
 
 	// SHUTDOWN
