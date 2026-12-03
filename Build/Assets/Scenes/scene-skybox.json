@@ -111,7 +111,7 @@
     {
       "name": "Cube",
       "type": "Actor",
-      "active": true,
+      "active": false,
       "transform": {
         "position": [ 4, 0, 0 ]
       },
@@ -120,6 +120,18 @@
           "type": "ModelComponent",
           "model": "models/cube.obj",
           "materials": [ "materials/rtt.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "PostProcess",
+      "type": "Actor",
+      "active": false,
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/quad.obj",
+          "materials": [ "materials/postprocess.instance.json" ]
         }
       ]
     }
