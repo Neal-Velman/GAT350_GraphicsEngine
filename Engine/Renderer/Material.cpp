@@ -27,6 +27,10 @@ namespace nu
 			return false;
 		}
 
+		std::string materialType;
+		JSON_READ_NAME(document, "material_type", materialType);
+		if (materialType == "postprocess") m_materialType = MaterialType::PostProcess;
+
 		JSON_READ_NAME(document, "base_color", m_defaults.baseColor);
 		JSON_READ_NAME(document, "specular_color", m_defaults.specularColor);
 		JSON_READ_NAME(document, "shininess", m_defaults.shininess);

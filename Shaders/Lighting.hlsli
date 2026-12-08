@@ -6,6 +6,16 @@
 
 static const uint MAX_LIGHTS = 8;
 
+static const uint GRAYSCALE     = 1,
+                  INVERT        = 2,
+                  TINT          = 4,
+                  GRAIN         = 8,
+                  SCANLINE      = 16,
+                  VIGNETTE      = 32,
+                  POSTERIZE     = 64,
+                  PIXELATE      = 128,
+                  WAVE          = 256;
+
 struct Material
 {
     float4 baseColor;
@@ -16,6 +26,7 @@ struct Material
     float2 tiling;
     float2 offset;
     float4 params;
+    uint4 iparams;
 };
 
 struct Light

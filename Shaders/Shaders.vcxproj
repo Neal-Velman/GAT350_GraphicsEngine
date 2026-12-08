@@ -131,6 +131,7 @@
   <ItemGroup>
     <None Include="lighting.hlsli" />
     <None Include="uniforms.hlsli" />
+    <None Include="utils.hlsli" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="fullscreen.vert.hlsl" />

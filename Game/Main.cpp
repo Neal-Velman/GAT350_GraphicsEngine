@@ -3,8 +3,8 @@
 #include "Framework/Scene.h"
 #include "Resources/ResourceManager.h"
 
-#define RTT 
-//#define POST_PROCESS
+//#define RTT 
+#define POST_PROCESS
 
 using namespace nu;
 
