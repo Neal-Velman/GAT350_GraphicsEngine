@@ -6,7 +6,7 @@
       "tag": "Camera",
       "active": true,
       "transform": {
-        "position": [ 0, 3, 8 ],
+        "position": [ -10, 0, 4 ],
         "rotation": [ 0, 0, 0 ],
         "scale": [ 1, 1, 1 ]
       },
@@ -63,7 +63,7 @@
       "type": "Actor",
       "active": true,
       "transform": {
-        "position": [ -2, 0, 0 ]
+        "position": [ -10, 0, 0 ]
       },
       "components": [
         {
@@ -78,7 +78,7 @@
       "type": "Actor",
       "active": true,
       "transform": {
-        "position": [ 2, 0, 0 ]
+        "position": [ 10, 0, 0 ]
       },
       "components": [
         {
@@ -132,6 +132,58 @@
           "type": "ModelComponent",
           "model": "models/quad.obj",
           "materials": [ "materials/postprocess.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "Helmet",
+      "type": "Actor",
+      "transform": {
+        "position": [ 0, 0, 0 ],
+        "scale": [ 4, 4, 4 ],
+        "rotation": [ 0, 0, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/flight-helmet/flighthelmet.gltf"
+        }
+      ]
+    },
+    {
+      "name": "Lava",
+      "type": "Actor",
+      "tag": "ThinCube",
+      "transform": {
+        "position": [ 15, 0, 0 ],
+        "rotation": [ 0, 0, 0 ],
+        "scale": [ 2.0, 2.0, 2.0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/ThinCube.obj",
+          "materials": [ "materials/lava.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "Light2",
+      "type": "Actor",
+      "tag": "Light",
+      "active": true,
+      "transform": {
+        "position": [ 15, -1, 0 ],
+        "rotation": [ 90, 0, 0 ]
+      },
+      "components": [
+        {
+          "type": "LightComponent",
+          "light_type": "point",
+          "color": [ 1.0, 1.0, 1.0 ],
+          "intensity": 1.5,
+          "range": 50
+
         }
       ]
     }

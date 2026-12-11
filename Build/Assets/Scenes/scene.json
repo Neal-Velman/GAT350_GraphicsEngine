@@ -44,7 +44,32 @@
         }
       ]
     },
-
+    {
+      "name": "Skybox",
+      "type": "Actor",
+      "transform": {
+        "rotation": [ 0, 0, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/cube.obj",
+          "materials": [ "materials/skybox.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "PostProcess",
+      "type": "Actor",
+      "active": false,
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/quad.obj",
+          "materials": [ "materials/postprocess.instance.json" ]
+        }
+      ]
+    },
     {
       "name": "Ogre",
       "type": "Actor",
